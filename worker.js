@@ -483,7 +483,7 @@ function successResponse(wantsJson, fields) {
         (fields.business_name ? " for <strong>" + escapeHtml(fields.business_name) + "</strong>" : "") +
         ". We reply " + phrase + ".</p>" +
         "<p>Prefer to write directly? Email us at <a href=\"mailto:" + NOTIFY_EMAIL + "\">" + NOTIFY_EMAIL + "</a>.</p>" +
-        "<p><a href=\"https://flaglercoastalenterprises.com/\">Back to the Flagler Coastal Enterprises home page</a></p>"
+        "<p><a href=\"https://flagler-coastal-website.coastalenterprises386.workers.dev/\">Back to the Flagler Coastal Enterprises home page</a></p>"
     ),
     200
   );
