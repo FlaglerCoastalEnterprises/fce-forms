@@ -204,7 +204,7 @@ const ALLOWED_ORIGINS = [
   "https://publicdocket.coastalenterprises386.workers.dev",
   "https://flagler-coastal-website.coastalenterprises386.workers.dev",
 ];
-const SUBMIT_TYPES = ["sponsor", "request-area", "follow", "error-report", "newsletter"];
+const SUBMIT_TYPES = ["sponsor", "request-area", "follow", "error-report", "newsletter", "suggestion-box"];
 const SUBMIT_SITES = ["on-the-record", "publicdocket", "links"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -264,6 +264,7 @@ async function handleSubmit(request, env) {
     area: clean(raw.area, 200),
     subject: clean(raw.subject, 300),
     context: clean(raw.context, 100),
+    door: clean(raw.door, 40),
     page: clean(raw.page, 1000),
     message: clean(raw.message, 5000),
   };
@@ -292,6 +293,11 @@ async function handleSubmit(request, env) {
   } else if (type === "error-report") {
     if (!SUBMIT_SITES.includes(f.site)) problems.push("which site the report came from");
     if (!f.message) problems.push("a short note about what looks wrong");
+    needEmail(false);
+  } else if (type === "suggestion-box") {
+    if (!SUBMIT_SITES.includes(f.site)) problems.push("which site the note came from");
+    if (!["tip", "suggestion"].includes(f.door)) problems.push("which door the note came through (tip or suggestion)");
+    if (!f.message) problems.push("your note");
     needEmail(false);
   } else if (type === "newsletter") {
     f.site = "links";

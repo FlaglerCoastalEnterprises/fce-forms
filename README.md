@@ -17,6 +17,7 @@ One JSON endpoint for the three public properties. The body carries a
 | `follow`       | OTR follow-by-email (building, topic, key date)             |
 | `error-report` | "Report an error" on OTR and PublicDocket (`site`, `page`)  |
 | `newsletter`   | /links email capture for later Substack batch import        |
+| `suggestion-box` | OTR Suggestion Box tip/suggestion doors (`site`, `door`, `context`, `message`); corrections ride `error-report` |
 
 Rules: POSTs are accepted only from the three properties' origins
 (on-the-record, publicdocket, flagler-coastal-website — all
